@@ -33,6 +33,11 @@ Planning stage. Nothing is built yet; the plan defines a 16-week, 5-phase build 
 
 Newest first. Add one entry per work session.
 
+### 2026-12-21 (answers from owner)
+- First providers: Gemini, Claude and ChatGPT (OpenAI). Budget caps: set per account, to be decided when each account is added.
+- Code lives on GitHub. GitHub stores the code and can run build and deploy steps, but it cannot host the always-on login site, database and workers; a separate server is still needed (open decision).
+- Findings: API access is billed separately from chat subscriptions. Claude confirms this (some paid plans include monthly API credits). Gemini has a free API tier whose content may be used to improve Google products, so restricted data must only go to paid tiers.
+
 ### 2026-12-21
 - Wrote the logic specification (`docs/AI_Center_Logic_Specification.pdf`) covering five requirements: (R1) jobs that resume automatically after a limit, from checkpoints; (R2) a Process board and job timeline for oversight; (R3) a model router that picks the model per task type; (R4) credential pools with several accounts per model; (R5) always-on service behind a login.
 - Design decisions: accounts in a pool must be ones the organization owns and the provider's terms allow (admin records a terms check); when capacity runs out the job waits for the reset instead of looking for a workaround. Actions that change data still need approval; a budget cap stops spending.
